@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Revier – Navi für Mopedautos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Navigation ohne Autobahn und Kraftfahrstraße. Was du befährst, gehört dir.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#14181c" media="(prefers-color-scheme:dark)">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revier">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="navi" data-mode="idle">
+<div id="map" aria-label="Karte"></div>
+
+<header id="top">
+  <form id="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+    <input id="q" type="search" placeholder="Wohin?" aria-label="Ziel suchen" autocomplete="off" enterkeyhint="search">
+    <button type="button" id="clear" aria-label="Suche leeren" hidden><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </form>
+  <ul id="results" hidden></ul>
+  <div id="turn" hidden>
+    <div id="arrow"></div>
+    <div><strong id="turnDist"></strong><span id="turnText"></span></div>
+  </div>
+</header>
+
+<div id="side">
+  <button id="mute" class="round" aria-label="Sprachansagen" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button>
+  <button id="center" class="round" aria-label="Zu meinem Standort"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+</div>
+
+<div id="speed" hidden><b>0</b><span>km/h</span></div>
+<div id="toast" role="status"></div>
+
+<main id="panel">
+  <section id="pIdle">
+    <button id="go" class="big">Losfahren</button>
+    <p>Jede Straße, die du fährst, färbt sich in deiner Farbe.</p>
+  </section>
+
+  <section id="pRoute">
+    <div class="row"><h2 id="destName"></h2><button id="cancel" class="text">Abbrechen</button></div>
+    <div id="routes"></div>
+    <p id="audit"></p>
+    <div class="row gap"><button id="start" class="big">Starten</button><button id="demo" class="second">Probefahrt</button></div>
+  </section>
+
+  <section id="pDrive">
+    <div class="row">
+      <dl id="live"><div id="etaBox"><dt>Ankunft</dt><dd id="eta"></dd></div><div id="restBox"><dt>Noch</dt><dd id="rest"></dd></div><div><dt>Neue Felder</dt><dd id="fresh" class="mine">0</dd></div></dl>
+      <button id="stop" class="second">Beenden</button>
+    </div>
+  </section>
+
+  <section id="pRevier">
+    <h1><span id="area">0,00</span> km²</h1>
+    <p id="versus"></p>
+    <div id="bar"><i></i></div>
+    <p id="nextGoal"></p>
+    <dl id="stats"><div><dt>Felder</dt><dd id="sCells"></dd></div><div><dt>Gefahren</dt><dd id="sKm"></dd></div><div><dt>Fußballfelder</dt><dd id="sSoccer"></dd></div></dl>
+    <h2>Deine Farbe</h2>
+    <div id="colors" role="radiogroup" aria-label="Deine Farbe"></div>
+    <h2>Dein Mopedauto fährt</h2>
+    <div id="vmax" class="seg" role="radiogroup" aria-label="Höchstgeschwindigkeit"><button data-v="25" role="radio">25 km/h</button><button data-v="45" role="radio">45 km/h</button></div>
+    <h2>Fahrten</h2>
+    <ul id="trips"></ul>
+    <h2>Sicherung</h2>
+    <p>Dein Revier liegt nur auf diesem Gerät. Sichere es ab und zu als Datei.</p>
+    <div class="row gap"><button id="export" class="second">Sichern</button><button id="import" class="second">Einspielen</button></div>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </section>
+</main>
+
+<nav id="tabs">
+  <button data-view="navi" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3 5 20l7-4 7 4z"/></svg>Navi</button>
+  <button data-view="revier"><svg viewBox="0 0 24 24"><path d="m12 2.5 8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/></svg>Mein Revier</button>
+</nav>
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/h3-js.umd.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
